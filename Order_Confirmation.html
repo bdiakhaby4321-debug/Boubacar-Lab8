@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmation</title>
+  <link rel="stylesheet" href="body.css">
+</head>
+<body>
+
+  <h2>Your Pizza Order</h2>
+
+  <div id="summary"></div>
+
+  <button onclick="window.location='exercise1.html'">Place Another Order</button>
+
+  <script>
+   
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get("name");
+    var type = params.get("type");
+    var size = params.get("size");
+    var qty = params.get("qty");
+    var toppings = params.get("toppings");
+    var total = params.get("total");
+
+    // Show order details
+    var text = "<p><strong>Name:</strong> " + name + "</p>";
+    text += "<p><strong>Pizza Type:</strong> " + type + "</p>";
+    text += "<p><strong>Size:</strong> " + size + "</p>";
+    text += "<p><strong>Quantity:</strong> " + qty + "</p>";
+    text += "<p><strong>Toppings:</strong> " + toppings + "</p>";
+    text += "<p><strong>Total Price:</strong> $" + total + "</p>";
+    text += "<p><strong>Estimated Delivery:</strong> 30 minutes</p>";
+
+    document.getElementById("summary").innerHTML = text;
+  </script>
+
+</body>
+</html>

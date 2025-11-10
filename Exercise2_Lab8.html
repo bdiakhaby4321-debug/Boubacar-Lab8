@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pizza Order</title>
+  <link rel="stylesheet" href="body.css">
+</head>
+<body>
+
+  <h2>Pizza Order Form</h2>
+
+  <form id="pizzaForm">
+    <label>Your Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Pizza Type:</label>
+    <select id="type">
+      <option>Margherita</option>
+      <option>Pepperoni</option>
+      <option>Hawaiian</option>
+      <option>Vegetarian</option>
+    </select>
+
+    <label>Size:</label>
+    <select id="size">
+      <option value="Small">Small ($8)</option>
+      <option value="Medium">Medium ($12)</option>
+      <option value="Large">Large ($16)</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="qty" value="1" min="1" max="10">
+
+    <h3>Toppings:</h3>
+    <label><input type="checkbox" id="extra"> Extra Cheese ($2)</label><br>
+    <label><input type="checkbox" id="mushrooms"> Mushrooms ($1.50)</label><br>
+    <label><input type="checkbox" id="olives"> Olives ($1.50)</label><br>
+    <label><input type="checkbox" id="peppers"> Peppers ($1)</label><br>
+
+    <br>
+    <button type="button" onclick="confirmOrder()">Confirm Order</button>
+  </form>
+
+  <script>
+    function confirmOrder() {
+      let name = document.getElementById("name").value;
+      let type = document.getElementById("type").value;
+      let size = document.getElementById("size").value;
+      let qty = parseInt(document.getElementById("qty").value);
+
+     
+      let extra = document.getElementById("extra").checked;
+      let mushrooms = document.getElementById("mushrooms").checked;
+      let olives = document.getElementById("olives").checked;
+      let peppers = document.getElementById("peppers").checked;
+
+
+      if (name == "") {
+        alert("Please enter your name.");
+        return;
+      }
+
+    
+      let basePrice = 0;
+      if (size == "Small") basePrice = 8;
+      if (size == "Medium") basePrice = 12;
+      if (size == "Large") basePrice = 16;
+
+      let toppings = "";
+      let toppingPrice = 0;
+
+      if (extra) { toppings += "Extra Cheese, "; toppingPrice += 2; }
+      if (mushrooms) { toppings += "Mushrooms, "; toppingPrice += 1.5; }
+      if (olives) { toppings += "Olives, "; toppingPrice += 1.5; }
+      if (peppers) { toppings += "Peppers, "; toppingPrice += 1; }
+
+      if (toppings == "") toppings = "None";
+      else toppings = toppings.slice(0, -2);
+
+     
+      let onePizza = basePrice + toppingPrice;
+      let total = onePizza * qty;
+
+     
+      let url = "confirmation.html?name=" + name +
+                "&type=" + type +
+                "&size=" + size +
+                "&qty=" + qty +
+                "&toppings=" + encodeURIComponent(toppings) +
+                "&total=" + total.toFixed(2);
+      window.location = url;
+    }
+  </script>
+
+</body>
+
+</html>

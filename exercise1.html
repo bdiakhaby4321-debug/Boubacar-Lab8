@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+ 
+</head>
+<body>
+  <h2>Profile Page</h2>
+
+  <form id="Myprofile">
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+    <p class="error" id="nameError"></p>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+    <p class="error" id="emailError"></p>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+    <p class="error" id="ageError"></p>
+
+    <label>Bio:</label>
+    <textarea id="bio" maxlength="200"></textarea> <br>
+
+    <label>
+      <input type="checkbox" id="newsletter">
+      Subscribe to newsletter
+    </label> <br>
+
+    <button type="button" onclick="Signup()">Sign Up / Create profile</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function Signup() {
+     
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const age = document.getElementById("age").value;
+      const bio = document.getElementById("bio").value;
+      const newsletter = document.getElementById("newsletter").checked;
+
+ 
+      document.getElementById("nameError").innerHTML = "";
+      document.getElementById("emailError").innerHTML = "";
+      document.getElementById("ageError").innerHTML = "";
+      document.getElementById("result").innerHTML = "";
+
+      let valid = true;
+
+   
+      if (name.length < 3) {
+        document.getElementById("nameError").innerHTML = "Name must be at least 3 characters.";
+        valid = false;
+      }
+
+      if (email.indexOf("@") == -1) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email.";
+        valid = false;
+      }
+
+      if (age < 13 || age > 120 || age == "") {
+        document.getElementById("ageError").innerHTML = "Age must be between 13 and 120.";
+        valid = false;
+      }
+
+      if (valid == false) {
+        return;
+      }
+
+
+      let message = "<h3>Profile Created:</h3>";
+      message += "<p><strong>Name:</strong> " + name + "</p>";
+      message += "<p><strong>Email:</strong> " + email + "</p>";
+      message += "<p><strong>Age:</strong> " + age + "</p>";
+      message += "<p><strong>Bio:</strong> " + (bio || "N/A") + "</p>";
+      message += "<p><strong>Newsletter:</strong> " + (newsletter ? "Subscribed" : "Not Subscribed") + "</p>";
+
+      document.getElementById("result").innerHTML = message;
+
+
+      document.getElementById("Myprofile").reset();
+    }
+  </script>
+</body>
+</html>
